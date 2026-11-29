@@ -1,3 +1,6 @@
+#!/bin/bash
+set -euo pipefail  # Exit on error, undefined variables, or pipe failures
+
 echo "Checking for old ClusterRoleBindings..."
 OLD_BINDINGS=$(oc get clusterrolebinding -o json | jq -r '.items[] | select(.subjects[]?.name | tostring | startswith("entra:")) | .metadata.name')
 
@@ -7,7 +10,10 @@ if [ -n "$OLD_BINDINGS" ]; then
         echo "     - $binding"
     done
     echo ""
+
+    # confirm
     read -p "   Delete all? (yes/no): " response
+
     if [ "$response" = "yes" ]; then
         echo "$OLD_BINDINGS" | while read binding; do
             oc delete clusterrolebinding "$binding"
@@ -17,5 +23,6 @@ if [ -n "$OLD_BINDINGS" ]; then
 else
     echo "   No old bindings found (already clean)"
 fi
+
 echo ""
 echo "=== Cleanup Complete ==="
