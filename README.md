@@ -1,4 +1,4 @@
-# Direct Entra to OAuth
+# Direct Entra OIDC to OpenShift OAuth
 
 This repository walks a user on how to configure direct OIDC authentication to use the built in OpenShift OAuth server.
 
