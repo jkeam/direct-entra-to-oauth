@@ -1,0 +1,22 @@
+apiVersion: config.openshift.io/v1
+kind: OAuth
+metadata:
+  name: cluster
+spec:
+  identityProviders:
+  - name: entra
+    mappingMethod: claim
+    type: OpenID
+    openID:
+      clientID: <ENTRA_OAUTH_CLIENT_ID>
+      clientSecret:
+        name: entra-oauth-client-secret
+      claims:
+        preferredUsername:
+        - preferred_username
+        - email
+        name:
+        - name
+        email:
+        - email
+      issuer: https://login.microsoftonline.com/<ENTRA_TENANT_ID>/v2.0
